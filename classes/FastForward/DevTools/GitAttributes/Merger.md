@@ -2,9 +2,8 @@
 Merges .gitattributes content with generated export-ignore rules.
 
 This class preserves existing custom entries while adding missing
-export-ignore rules for known candidate paths, deduplicates semantically
-equivalent entries, and sorts export-ignore rules with directories before
-files.
+export-ignore defaults before consumer rules. Existing rules MUST retain their
+order and repetitions so later unset and unspecified attributes keep precedence.
 
 ***
 
@@ -26,9 +25,9 @@ public merge(string $existingContent, list<string> $exportIgnoreEntries, list<st
 
 This method:
 1. Preserves custom user-defined entries in their original order
-2. Adds missing generated export-ignore entries for existing paths
-3. Deduplicates entries using normalized path comparison
-4. Sorts export-ignore entries with directories before files
+2. Prepends missing generated defaults before consumer overrides
+3. Omits generated duplicates without deduplicating existing rules
+4. Removes simple positive rules for explicitly kept paths
 
 **Parameters:**
 

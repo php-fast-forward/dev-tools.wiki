@@ -307,13 +307,13 @@ and integrates with a PSR-11 compatible container to lazily instantiate commands
 
 #### Classes
 
-| Class                                                               | Description                                                                    |
-|---------------------------------------------------------------------|--------------------------------------------------------------------------------|
-| [`Classifier`](./classes/FastForward/DevTools/GitIgnore/Classifier) | Classifies .gitignore entries as directory-oriented or file-oriented patterns. |
-| [`GitIgnore`](./classes/FastForward/DevTools/GitIgnore/GitIgnore)   | Represents a .gitignore file with its path and entries.                        |
-| [`Merger`](./classes/FastForward/DevTools/GitIgnore/Merger)         | Merges, deduplicates, and sorts .gitignore entries.                            |
-| [`Reader`](./classes/FastForward/DevTools/GitIgnore/Reader)         | Reads .gitignore files and returns domain representations for them.            |
-| [`Writer`](./classes/FastForward/DevTools/GitIgnore/Writer)         | Renders and persists normalized .gitignore content.                            |
+| Class                                                               | Description                                                                        |
+|---------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| [`Classifier`](./classes/FastForward/DevTools/GitIgnore/Classifier) | Classifies .gitignore entries as directory-oriented or file-oriented patterns.     |
+| [`GitIgnore`](./classes/FastForward/DevTools/GitIgnore/GitIgnore)   | Represents a .gitignore file with its path and entries.                            |
+| [`Merger`](./classes/FastForward/DevTools/GitIgnore/Merger)         | Merges ordered .gitignore rules with canonical defaults before consumer overrides. |
+| [`Reader`](./classes/FastForward/DevTools/GitIgnore/Reader)         | Reads .gitignore files and returns domain representations for them.                |
+| [`Writer`](./classes/FastForward/DevTools/GitIgnore/Writer)         | Renders and persists normalized .gitignore content.                                |
 
 #### Interfaces
 
