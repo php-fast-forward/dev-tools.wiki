@@ -6,12 +6,8 @@ Regular processes are executed in the order they were added and block the
 queue until completion. Detached processes are started in the order they were
 added but do not block subsequent entries.
 
-A detached process that starts successfully is considered dispatched. Because
-this implementation does not wait for detached processes to finish during `run()`,
-their eventual runtime exit status cannot be incorporated into the final queue
-result. However, a detached process that cannot be started at all is treated
-as a startup failure and MAY affect the final status code unless its failure
-is explicitly configured to be ignored.
+The queue waits for detached processes before returning. Their startup and
+runtime failures affect the result unless explicitly ignored.
 
 Buffered detached output is flushed only after the blocking portion of the
 queue has finished, which keeps later process output from interleaving with
@@ -71,11 +67,8 @@ Runs the queued processes and returns the resulting status code.
 public run(\Symfony\Component\Console\Output\OutputInterface $output = new \Symfony\Component\Console\Output\NullOutput()): int
 ```
 
-The returned status code represents the first non-zero exit code observed
-among non-ignored blocking processes, or among non-ignored detached
-processes that fail to start. Detached processes that start successfully
-are not awaited iteratively inside run() and therefore do not contribute
-their eventual runtime exit code to the returned result.
+Returns the first non-ignored failure observed during execution or
+while flushing detached output.
 
 **Parameters:**
 
